@@ -19,3 +19,5 @@ node_modules/
 
 # Pasta de testes antigos — contém cookies de sessão hardcoded
 TesteAPI-D2L/
+
+/graphify-out/
