@@ -254,7 +254,7 @@
       "TotalFileSize":        "BIGINT",
       "FeedbackUserId":       "INT",
       "FeedbackIsRead":       "TINYINT(1)",
-      "Score":                "DECIMAL(10,4)",
+      "Score":                "DECIMAL(20,9)",
       "IsGraded":             "TINYINT(1)",
       "LastSubmissionDate":   "DATETIME",
       "Feedback":             "MEDIUMTEXT",
