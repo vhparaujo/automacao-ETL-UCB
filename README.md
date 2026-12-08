@@ -98,17 +98,19 @@ cp .env.example .env            # e preencha as credenciais
 npm run test-auth               # confirma que os tokens funcionam
 
 sudo npm install -g pm2
-pm2 start src/pipeline.js --name etl-ucb -- --watch
+pm2 start ecosystem.config.js   # nome, argumentos (--watch) e pasta vêm do arquivo de config
 pm2 save                        # grava a lista de processos
 pm2 startup                     # imprime um comando "sudo env PATH=... pm2 startup systemd ..." — execute-o
 ```
 
-> ⚠️ O `--watch` vai **depois do `--`** (é argumento do pipeline). `pm2 start src/pipeline.js --watch`
-> (sem `--`) liga o *file watch* do pm2, que reinicia o processo a cada arquivo gravado em `csvs/` e
-> `logs/` — os downloads são mortos no meio. Confira com `pm2 describe etl-ucb` → `watch & reload: ✘`.
+> O processo é definido em `ecosystem.config.js` (nome `etl-ucb`, `args: '--watch'`, `watch: false`,
+> `autorestart`, `cwd`). **Não** use `pm2 start src/pipeline.js --watch`: sem o arquivo de config, o `--watch`
+> vira o *file watch* do pm2, que reinicia o processo a cada arquivo gravado em `csvs/` e `logs/` — os
+> downloads são mortos no meio. Confira com `pm2 describe etl-ucb` → `watch & reload: ✘`.
 
-Rode o `pm2 start` **na pasta do projeto**: é ela que define onde ficam `.env`, `.tokens.json`,
-`config/`, `csvs/` e `logs/`. Use o mesmo usuário Linux do `npm run setup` (dono do `.tokens.json`).
+O `cwd` do `ecosystem.config.js` (hoje `/opt/dashboards/automacao-ETL-UCB`) é a pasta que define onde ficam
+`.env`, `.tokens.json`, `config/`, `csvs/` e `logs/` — ajuste-o se o projeto estiver em outro caminho.
+Use o mesmo usuário Linux do `npm run setup` (dono do `.tokens.json`).
 
 ### Setup no servidor (sem navegador)
 
@@ -129,12 +131,12 @@ pelo túnel e os tokens são salvos no servidor. Alternativa: rodar o setup no s
 ```bash
 pm2 status               # rodando? quantos restarts?
 pm2 logs etl-ucb         # saída em tempo real (Ctrl+C sai; o processo continua)
-pm2 restart etl-ucb      # OBRIGATÓRIO após alterar config/schedule.json (lido só ao iniciar)
+pm2 restart ecosystem.config.js   # OBRIGATÓRIO após alterar config/schedule.json (lido só ao iniciar)
 pm2 stop etl-ucb         # pausa os agendamentos
 pm2 delete etl-ucb && pm2 save   # remove de vez
 ```
 
-- Atualizou o código (`git pull` / `npm install`)? → `pm2 restart etl-ucb`.
+- Atualizou o código (`git pull` / `npm install`)? → `pm2 restart ecosystem.config.js`.
 - O log detalhado de cada execução continua em `logs/pipeline-YYYY-MM-DD.log`.
 - Refresh token expirado: o pipeline grava `logs/ULTIMA_FALHA_AUTH.txt` e não baixa nada — refaça o
   setup (acima); não é preciso reiniciar o pm2.
