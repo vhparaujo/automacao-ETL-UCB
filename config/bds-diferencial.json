@@ -16,6 +16,7 @@
     "GradeResults": ["GradeObjectId", "OrgUnitId", "UserId"],
     "ContentObjects": ["ContentObjectId"],
     "DiscussionPosts": ["PostId"],
+    "AssignmentSubmissions": ["DropboxId", "OrgUnitId", "SubmitterId", "SubmitterType"],
     "SurveyObjects": ["SurveyId"],
     "AwardObjects": ["AwardId"],
     "AwardsIssued": ["IssuedId"],

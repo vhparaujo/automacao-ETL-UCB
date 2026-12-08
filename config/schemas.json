@@ -241,6 +241,31 @@
     }
   },
 
+  "AssignmentSubmissions": {
+    "tabela": "assignmentsubmissions",
+    "aliases": ["Envio de atividades"],
+    "indices": [["DropboxId", "SubmitterId"], ["OrgUnitId"], ["SubmitterId"]],
+    "colunas": {
+      "DropboxId":            "INT",
+      "OrgUnitId":            "INT",
+      "SubmitterId":          "INT",
+      "SubmitterType":        "VARCHAR(50)",
+      "FileSubmissionCount":  "INT",
+      "TotalFileSize":        "BIGINT",
+      "FeedbackUserId":       "INT",
+      "FeedbackIsRead":       "TINYINT(1)",
+      "Score":                "DECIMAL(10,4)",
+      "IsGraded":             "TINYINT(1)",
+      "LastSubmissionDate":   "DATETIME",
+      "Feedback":             "MEDIUMTEXT",
+      "FeedbackLastModified": "DATETIME",
+      "FeedbackReadDate":     "DATETIME",
+      "CompletionDate":       "DATETIME",
+      "IsDeleted":            "TINYINT(1)",
+      "Version":              "BIGINT"
+    }
+  },
+
   "notas_finais": {
     "tabela": "notas_finais",
     "indices": [["ID do Usuário"], ["ID da oferta de curso"]],
