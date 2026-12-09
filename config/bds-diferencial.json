@@ -17,6 +17,7 @@
     "ContentObjects": ["ContentObjectId"],
     "DiscussionPosts": ["PostId"],
     "AssignmentSubmissions": ["DropboxId", "OrgUnitId", "SubmitterId", "SubmitterType"],
+    "QuizUserAnswerResponses": ["AttemptId", "QuestionId", "AnswerId"],
     "SurveyObjects": ["SurveyId"],
     "AwardObjects": ["AwardId"],
     "AwardsIssued": ["IssuedId"],

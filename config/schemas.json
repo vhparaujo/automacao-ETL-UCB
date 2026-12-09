@@ -266,6 +266,26 @@
     }
   },
 
+  "QuizUserAnswerResponses": {
+    "tabela": "quizuseranswerresponses",
+    "aliases": ["Respostas do usuário ao questionário"],
+    "indices": [["AttemptId", "QuestionId"], ["QuestionId"]],
+    "colunas": {
+      "AttemptId":         "INT",
+      "AttemptNumber":     "INT",
+      "QuestionId":        "INT",
+      "QuestionVersionId": "INT",
+      "AnswerId":          "INT",
+      "SortOrder":         "INT",
+      "IsCorrect":         "TINYINT(1)",
+      "UserSelection":     "INT",
+      "UserAnswer":        "MEDIUMTEXT",
+      "FileSetId":         "INT",
+      "LastModified":      "DATETIME",
+      "IsDeleted":         "TINYINT(1)"
+    }
+  },
+
   "notas_finais": {
     "tabela": "notas_finais",
     "indices": [["ID do Usuário"], ["ID da oferta de curso"]],
