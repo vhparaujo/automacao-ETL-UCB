@@ -266,6 +266,32 @@
     }
   },
 
+  "QuizUserAnswers": {
+    "tabela": "quizuseranswers",
+    "aliases": ["Respostas do usuário ao questionário"],
+    "indices": [["AttemptId", "QuestionId"], ["QuestionId"]],
+    "colunas": {
+      "AttemptId":         "INT",
+      "QuestionId":        "INT",
+      "QuestionVersionId": "INT",
+      "TimeCompleted":     "DATETIME",
+      "QuestionNumber":    "INT",
+      "Comment":           "MEDIUMTEXT",
+      "SortOrder":         "INT",
+      "Score":             "DECIMAL(20,9)",
+      "Page":              "INT",
+      "SectionId":         "INT",
+      "ObjectId":          "INT",
+      "OutOf":             "DECIMAL(20,9)",
+      "TimeStarted":       "DATETIME",
+      "IsBonus":           "TINYINT(1)",
+      "IsDeleted":         "TINYINT(1)",
+      "LastModified":      "DATETIME",
+      "LastModifiedBy":    "INT",
+      "QuizTimeCompleted": "DATETIME"
+    }
+  },
+
   "QuizUserAnswerResponses": {
     "tabela": "quizuseranswerresponses",
     "aliases": ["Respostas do usuário ao questionário"],

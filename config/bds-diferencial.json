@@ -18,6 +18,7 @@
     "DiscussionPosts": ["PostId"],
     "AssignmentSubmissions": ["DropboxId", "OrgUnitId", "SubmitterId", "SubmitterType"],
     "QuizUserAnswerResponses": ["AttemptId", "QuestionId", "AnswerId"],
+    "QuizUserAnswers": ["AttemptId", "QuestionId"],
     "SurveyObjects": ["SurveyId"],
     "AwardObjects": ["AwardId"],
     "AwardsIssued": ["IssuedId"],
