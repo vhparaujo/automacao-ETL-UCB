@@ -70,7 +70,8 @@ function pedir(url, chave) {
         port: alvo.port || undefined,
         path: alvo.pathname + alvo.search,
         method: 'GET',
-        headers: { 'X-API-Key': chave, Accept: 'application/json' },
+        // Sem User-Agent o Node chega ao Cloudflare como bot e leva 403 em HTML (o curl passa porque manda o dele).
+        headers: { 'X-API-Key': chave, Accept: 'application/json', 'User-Agent': 'etl-ucb/1.0' },
         timeout: 60_000,
       },
       (res) => {

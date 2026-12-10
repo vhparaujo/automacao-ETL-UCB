@@ -26,6 +26,8 @@ mockarModulo('src/extractors/bds.js', {
   download: async () => { chamadas.push('bds'); fs.writeFileSync(path.join(CSVS, 'Users.csv'), 'a\n'); return { baixados: 1, erros: 0 }; },
 });
 mockarModulo('src/extractors/ads.js', { download: async () => ({ processados: 0, erros: 0 }) });
+// Sem este mock o pipeline chamaria a API real de agendamentos com o .env da máquina.
+mockarModulo('src/extractors/agendamento.js', { download: async () => ({ baixados: 0, erros: 0 }) });
 mockarModulo('src/loader/mysql-loader.js', {
   load: async () => ({ carregados: 1, erros: 0, totalLinhas: 1, tabelas: ['users'] }),
   listarTabelas: async () => ['users', 'gradeobjects', 'Antiga_Sob_Demanda'],
