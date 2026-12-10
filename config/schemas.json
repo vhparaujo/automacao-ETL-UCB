@@ -1002,7 +1002,7 @@
 
   "agendamento_provas": {
     "tabela": "agendamento_provas",
-    "indices": [["id"], ["matricula"], ["alunoId"], ["periodoLetivoId", "rodada"], ["data"], ["status"]],
+    "indices": [["id"], ["matricula"], ["alunoId"], ["periodoLetivoId", "rodada"], ["periodoId"], ["data"], ["status"]],
     "colunas": {
       "id":              "INT",
       "alunoId":         "INT",
@@ -1015,6 +1015,11 @@
       "userIdD2L":       "VARCHAR(30)",
       "periodoLetivoId": "VARCHAR(191)",
       "rodada":          "VARCHAR(30)",
+      "rodadaDescricao": "VARCHAR(100)",
+      "periodoId":       "INT",
+      "periodoDescricao": "VARCHAR(255)",
+      "periodoAberturaEm": "DATETIME",
+      "periodoFechamentoEm": "DATETIME",
       "status":          "VARCHAR(20)",
       "alocadoManual":   "TINYINT(1)",
       "formatoCodigo":   "VARCHAR(30)",

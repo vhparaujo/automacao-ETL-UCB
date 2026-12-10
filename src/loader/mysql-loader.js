@@ -312,6 +312,19 @@ async function executarLoadData(conn, csvPath, tabela, planejamento) {
   return result.affectedRows || 0;
 }
 
+// Mensagem completa de um erro do MySQL (sem cortar), com código, SQL state e — se o
+// loader já tinha planejado a carga — separador/codificação usados. Vai para o log do pipeline.
+function descreverErro(e, csvPath) {
+  const partes = [e.message];
+  if (e.code || e.errno) partes.push(`código ${e.code || ''}${e.errno ? ` (${e.errno})` : ''}`.trim());
+  if (e.sqlState) partes.push(`sqlState ${e.sqlState}`);
+  try {
+    const f = detectarFormatoArquivo(csvPath);
+    partes.push(`formato detectado: separador "${f.separador}", codificação ${f.codificacao}`);
+  } catch { /* arquivo ilegível: o erro original já diz */ }
+  return partes.join(' | ');
+}
+
 async function carregarCSV(conn, csvPath, schemas) {
   const plan = await planejarCarga(csvPath, schemas);
   const { schemaEntry, tabela, plano, avisos } = plan;
@@ -523,7 +536,7 @@ async function aplicarDiferenciais(conn, schemas) {
       r.totalLinhas += res.linhas;
       if (!r.tabelas.includes(res.tabela)) r.tabelas.push(res.tabela);
     } catch (e) {
-      console.log(`❌ ${e.message.substring(0, 120)}`);
+      console.log(`❌ ${descreverErro(e, csvPath)}`);
       r.erros++;
     }
   }
@@ -578,7 +591,7 @@ async function load(csvGlob) {
           totalLinhas += linhas;
           tabelas.push(tabela);
         } catch (e) {
-          console.log(`❌ ${e.message.substring(0, 80)}`);
+          console.log(`❌ ${descreverErro(e, csvPath)}`);
           erros++;
         }
       }

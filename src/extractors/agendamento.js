@@ -28,13 +28,14 @@ const DATASETS = [
     arquivo: 'agendamento_provas',
     colunas: [
       'id', 'alunoId', 'matricula', 'nome', 'email', 'curso', 'statusCurso', 'vinculoAtivo',
-      'userIdD2L', 'periodoLetivoId', 'rodada', 'status', 'alocadoManual',
+      'userIdD2L', 'periodoLetivoId', 'rodada', 'rodadaDescricao',
+      'periodoId', 'periodoDescricao', 'periodoAberturaEm', 'periodoFechamentoEm', 'status', 'alocadoManual',
       'formatoCodigo', 'formatoNome', 'poloId', 'poloNome', 'faixaId', 'faixaAtiva',
       'data', 'horaInicio', 'horaFim', 'salaFaixaId', 'salaId', 'salaNome', 'salaCapacidade',
       'vagasDaOferta', 'ordemDaOferta', 'poloDaProvaId', 'poloDaProvaNome',
       'criadoEm', 'atualizadoEm', 'canceladoEm',
     ],
-    datas: ['criadoEm', 'atualizadoEm', 'canceladoEm'],
+    datas: ['periodoAberturaEm', 'periodoFechamentoEm', 'criadoEm', 'atualizadoEm', 'canceladoEm'],
   },
   {
     rota: 'disciplinas',
