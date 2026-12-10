@@ -998,5 +998,75 @@
       "TOTAL DE CRÉDITOS POR CURSO":                "DECIMAL(12,4)",
       "MÉDIA DE CRÉDITOS POR CURSO":                "DECIMAL(14,6)"
     }
+  },
+
+  "agendamento_provas": {
+    "tabela": "agendamento_provas",
+    "indices": [["id"], ["matricula"], ["alunoId"], ["periodoLetivoId", "rodada"], ["data"], ["status"]],
+    "colunas": {
+      "id":              "INT",
+      "alunoId":         "INT",
+      "matricula":       "VARCHAR(30)",
+      "nome":            "VARCHAR(255)",
+      "email":           "VARCHAR(255)",
+      "curso":           "VARCHAR(255)",
+      "statusCurso":     "VARCHAR(100)",
+      "vinculoAtivo":    "TINYINT(1)",
+      "userIdD2L":       "VARCHAR(30)",
+      "periodoLetivoId": "VARCHAR(191)",
+      "rodada":          "VARCHAR(30)",
+      "status":          "VARCHAR(20)",
+      "alocadoManual":   "TINYINT(1)",
+      "formatoCodigo":   "VARCHAR(30)",
+      "formatoNome":     "VARCHAR(100)",
+      "poloId":          "INT",
+      "poloNome":        "VARCHAR(255)",
+      "faixaId":         "INT",
+      "faixaAtiva":      "TINYINT(1)",
+      "data":            "DATE",
+      "horaInicio":      "VARCHAR(5)",
+      "horaFim":         "VARCHAR(5)",
+      "salaFaixaId":     "INT",
+      "salaId":          "INT",
+      "salaNome":        "VARCHAR(255)",
+      "salaCapacidade":  "INT",
+      "vagasDaOferta":   "INT",
+      "ordemDaOferta":   "INT",
+      "poloDaProvaId":   "INT",
+      "poloDaProvaNome": "VARCHAR(255)",
+      "criadoEm":        "DATETIME",
+      "atualizadoEm":    "DATETIME",
+      "canceladoEm":     "DATETIME"
+    }
+  },
+
+  "agendamento_disciplinas": {
+    "tabela": "agendamento_disciplinas",
+    "indices": [["id"], ["agendamentoId"], ["orgUnitId"]],
+    "colunas": {
+      "id":               "INT",
+      "agendamentoId":    "INT",
+      "orgUnitId":        "VARCHAR(50)",
+      "nomeDisciplina":   "VARCHAR(500)",
+      "codigoTurma":      "VARCHAR(100)",
+      "codigoDisciplina": "VARCHAR(100)",
+      "idTurmaDisc":      "VARCHAR(100)"
+    }
+  },
+
+  "agendamento_historico": {
+    "tabela": "agendamento_historico",
+    "indices": [["id"], ["agendamentoId"]],
+    "colunas": {
+      "id":            "INT",
+      "agendamentoId": "INT",
+      "evento":        "VARCHAR(20)",
+      "autorTipo":     "VARCHAR(10)",
+      "autor":         "VARCHAR(255)",
+      "de":            "VARCHAR(500)",
+      "para":          "VARCHAR(500)",
+      "justificativa": "VARCHAR(500)",
+      "criadoEm":      "DATETIME"
+    }
   }
 }

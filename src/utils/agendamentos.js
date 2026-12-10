@@ -64,6 +64,7 @@ function lerAgendamentos(config) {
       cron: ag.cron.trim(),
       bds,
       ads: ag.ads === true,
+      agendamentos: ag.agendamentos === true,
     };
   });
 
@@ -75,6 +76,7 @@ function descreverEtapas(ag) {
   const partes = [];
   if (ag.bds) partes.push(`BDS ${ag.bds}`);
   if (ag.ads) partes.push('ADS');
+  if (ag.agendamentos) partes.push('agendamentos de prova');
   return partes.length ? partes.join(' + ') : 'sem download (só carga no MySQL)';
 }
 

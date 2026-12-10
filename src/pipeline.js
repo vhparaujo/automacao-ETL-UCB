@@ -12,6 +12,7 @@ const cron = require('node-cron');
 const { getAccessToken } = require('./auth/oauth');
 const { download: downloadBDS } = require('./extractors/bds');
 const { download: downloadADS } = require('./extractors/ads');
+const { download: downloadAgendamentos } = require('./extractors/agendamento');
 const { load, listarTabelas } = require('./loader/mysql-loader');
 const {
   ARQUIVO_ALERTA,
@@ -61,6 +62,8 @@ async function executarPipeline(opcoes = {}) {
   const flags = {
     bds: opcoes.bds ?? pipe.baixar_bds ?? true,
     ads: opcoes.ads ?? pipe.baixar_ads ?? true,
+    // Agendamentos de prova (API do sistema de agendamento). Desligado por padrão: precisa de AGENDAMENTO_API_*
+    agendamentos: opcoes.agendamentos ?? pipe.baixar_agendamentos ?? false,
     load: opcoes.load ?? pipe.carregar_mysql ?? true,
   };
   // BDS completo (padrão) ou diferencial (--diferencial / agendamento com "bds": "diferencial")
@@ -106,7 +109,7 @@ async function executarPipeline(opcoes = {}) {
 
     // Pipeline completo: a execução anterior vai para csvs/_anterior/ (csvs/ fica só com o que veio agora e não é recarregado).
     // Execuções parciais (--apenas-*) e downloads sob demanda pela CLI não mexem na pasta.
-    if (opcoes.completo && (flags.bds || flags.ads)) {
+    if (opcoes.completo && (flags.bds || flags.ads || flags.agendamentos)) {
       const movidos = arquivarCsvsAnteriores(CSVS_DIR);
       console.log(`🗂️  ${movidos.length} item(ns) da execução anterior movido(s) para ${CSVS_DIR}/${PASTA_ANTERIOR}/\n`);
       log('INFO', `csvs/: ${movidos.length} item(ns) movido(s) para ${PASTA_ANTERIOR}/`);
@@ -133,6 +136,17 @@ async function executarPipeline(opcoes = {}) {
         log('ERRO', `DOWNLOAD FALHOU — ADS "${f.nome}" não baixado após ${f.tentativas} tentativa(s): ${f.mensagem}`);
       }
       resumo.erros += resumo.ads.erros;
+    }
+
+    // Agendamentos de prova: snapshot completo pela API de integração → CSVs em csvs/ (truncate + insert)
+    if (flags.agendamentos) {
+      log('INFO', 'Iniciando download dos agendamentos');
+      resumo.agendamentos = await downloadAgendamentos({ log });
+      log('INFO', `Agendamentos: ${resumo.agendamentos.baixados} lista(s) baixada(s), ${resumo.agendamentos.erros} erro(s)`);
+      for (const f of resumo.agendamentos.falhas || []) {
+        log('ERRO', `DOWNLOAD FALHOU — agendamentos "${f.nome}" não baixado após ${f.tentativas} tentativa(s): ${f.mensagem}`);
+      }
+      resumo.erros += resumo.agendamentos.erros;
     }
 
     // Carga MySQL (CSVs de csvs/ + diferenciais de csvs/diferencial/ como upsert)
@@ -263,6 +277,7 @@ function iniciarAgendamento() {
             bds: Boolean(ag.bds) && (pipe.baixar_bds ?? true),
             bdsTipo: ag.bds || 'completo',
             ads: ag.ads && (pipe.baixar_ads ?? true),
+            agendamentos: ag.agendamentos && (pipe.baixar_agendamentos ?? false),
           });
         } catch (e) {
           console.error(`❌ Erro no agendamento "${ag.nome}":`, e.message);
@@ -297,6 +312,8 @@ if (require.main === module) {
     const opcoes = {
       bds: !parcial || args.includes('--apenas-bds'),
       ads: !parcial || args.includes('--apenas-ads'),
+      // Sem --apenas-*, vale o que está em config/schedule.json (pipeline.baixar_agendamentos)
+      agendamentos: parcial ? args.includes('--apenas-agendamentos') : undefined,
       load: !parcial || args.includes('--apenas-load'),
     };
 

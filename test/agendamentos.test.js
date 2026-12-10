@@ -27,14 +27,14 @@ test('formato antigo (um "agendamento") vira BDS completo + ADS', () => {
     agendamento: { ativo: true, cron: '0 3 * * *', descricao: 'x', fuso_horario: 'America/Manaus' },
   });
   assert.equal(fuso, 'America/Manaus');
-  assert.deepEqual(agendamentos, [{ nome: 'Pipeline completo', descricao: 'x', ativo: true, cron: '0 3 * * *', bds: 'completo', ads: true }]);
+  assert.deepEqual(agendamentos, [{ nome: 'Pipeline completo', descricao: 'x', ativo: true, cron: '0 3 * * *', bds: 'completo', ads: true, agendamentos: false }]);
 });
 
 test('valida bds e cron; padrões de ativo/ads', () => {
   assert.throws(() => lerAgendamentos({ agendamentos: [{ nome: 'a', cron: '0 6 * * *', bds: 'full' }] }), /"bds" deve ser/);
   assert.throws(() => lerAgendamentos({ agendamentos: [{ nome: 'a' }] }), /"cron" ausente/);
   const { agendamentos } = lerAgendamentos({ agendamentos: [{ cron: '0 6 * * *' }] });
-  assert.deepEqual(agendamentos[0], { nome: 'Agendamento 1', descricao: '', ativo: true, cron: '0 6 * * *', bds: false, ads: false });
+  assert.deepEqual(agendamentos[0], { nome: 'Agendamento 1', descricao: '', ativo: true, cron: '0 6 * * *', bds: false, ads: false, agendamentos: false });
   assert.deepEqual(lerAgendamentos({}).agendamentos, []);
 });
 
