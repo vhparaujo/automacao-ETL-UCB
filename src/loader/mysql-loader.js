@@ -35,16 +35,41 @@ function criarConexao() {
   });
 }
 
-async function lerCabecalhoCSV(csvPath, formato = { separador: ',', codificacao: 'utf8' }) {
+// Lê só a 1ª linha. rl.close() apenas pausa o stream (o arquivo não foi lido até o fim, então o autoClose
+// não dispara): sem input.destroy() o descritor fica aberto e, no processo --watch (pm2), prende o espaço
+// dos CSVs depois de arquivados/apagados. Por isso o stream é destruído em todos os caminhos.
+function lerCabecalhoCSV(csvPath, formato = { separador: ',', codificacao: 'utf8' }) {
   return new Promise((resolve, reject) => {
     const input = fs.createReadStream(csvPath, { encoding: formato.codificacao });
     const rl = readline.createInterface({ input, crlfDelay: Infinity });
-    rl.once('line', (linha) => {
+    let concluido = false;
+
+    const encerrar = () => {
       rl.close();
-      // parseLinhaCSV remove BOM e \r final e respeita campos entre aspas (RFC 4180)
-      resolve(parseLinhaCSV(linha, formato.separador));
+      input.destroy();
+    };
+    const falhar = (erro) => {
+      if (concluido) return;
+      concluido = true;
+      encerrar();
+      reject(erro);
+    };
+
+    rl.once('line', (linha) => {
+      if (concluido) return;
+      concluido = true;
+      encerrar();
+      try {
+        // parseLinhaCSV remove BOM e \r final e respeita campos entre aspas (RFC 4180)
+        resolve(parseLinhaCSV(linha, formato.separador));
+      } catch (e) {
+        reject(e);
+      }
     });
-    rl.on('error', reject);
+    // Arquivo vazio: o rl fecha sem emitir 'line' (antes a Promise ficava pendente para sempre)
+    rl.once('close', () => falhar(new Error(`CSV vazio (sem cabeçalho): ${csvPath}`)));
+    input.once('error', falhar);
+    rl.once('error', falhar);
   });
 }
 
@@ -643,6 +668,6 @@ if (require.main === module) {
 }
 
 module.exports = {
-  load, listarTabelas, nomeTabela, carregarSchemas, definirColunasSemSchema, mesmaEstrutura, tipoColuna,
+  load, lerCabecalhoCSV, listarTabelas, nomeTabela, carregarSchemas, definirColunasSemSchema, mesmaEstrutura, tipoColuna,
   ehBooleano, expressaoValor, planejarColunasSchema, montarSqlIndices,
 };
